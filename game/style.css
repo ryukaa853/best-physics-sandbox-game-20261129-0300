@@ -1,0 +1,218 @@
+/* Tumbleworks — dark workshop theme. All layout is plain CSS; the canvas is
+   fixed at 1280x720 and scales down to fit the window. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: #141a22;
+  color: #e8eef4;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 10px 14px;
+  gap: 8px;
+}
+
+#topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 2px 4px;
+}
+
+.brand { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: #ffb02e; }
+.brand-sub { font-size: 13px; font-weight: 500; letter-spacing: 2px; color: #8fa3b5; text-transform: uppercase; }
+
+#score { font-size: 18px; font-weight: 700; color: #7ddc8a; margin-left: auto; }
+#stats { font-size: 13px; color: #8fa3b5; }
+
+#stage { position: relative; flex: 1; min-height: 0; }
+
+#game {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #1c2f4d;
+  border: 2px solid #33475c;
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#tool-hint {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  background: rgba(10, 16, 24, 0.78);
+  color: #d7e2ec;
+  font-size: 13px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  pointer-events: none;
+}
+
+#toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 74px;
+  padding: 7px 6px 6px;
+  background: #22303f;
+  color: #d7e2ec;
+  border: 2px solid #33475c;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.tool:hover { background: #2c3f52; border-color: #4a6a86; }
+.tool.active { background: #ffb02e; color: #1a1206; border-color: #ffcf6e; }
+.tool-key {
+  font-size: 10px;
+  font-weight: 700;
+  color: #8fa3b5;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-bottom: 3px;
+}
+.tool.active .tool-key { color: #1a1206; background: rgba(255, 255, 255, 0.4); }
+.tool-label { font-size: 12px; font-weight: 600; }
+
+#controls {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ctl {
+  padding: 8px 12px;
+  background: #22303f;
+  color: #e8eef4;
+  border: 2px solid #33475c;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ctl:hover { background: #2c3f52; }
+#btn-fire { background: #7a2d1e; border-color: #a04a34; }
+#btn-fire:hover { background: #93371f; }
+#btn-drive { min-width: 118px; }
+
+.ctl.slider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: default;
+  font-weight: 500;
+}
+.ctl.slider input { width: 110px; accent-color: #ffb02e; }
+
+#presets { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.presets-label { font-size: 13px; font-weight: 700; color: #8fa3b5; }
+.preset {
+  padding: 7px 12px;
+  background: #1d2b3a;
+  color: #bcd0e0;
+  border: 1px solid #33475c;
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+}
+.preset:hover { background: #2c4a3a; border-color: #5da87a; color: #d8f2e2; }
+
+#challenges {
+  position: absolute;
+  top: 74px;
+  right: 22px;
+  width: 250px;
+  background: rgba(10, 16, 24, 0.82);
+  border: 1px solid #33475c;
+  border-radius: 10px;
+  padding: 10px 12px;
+  z-index: 5;
+}
+#challenges h2 { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #ffb02e; margin-bottom: 8px; }
+.challenge { display: flex; gap: 8px; margin-bottom: 8px; }
+.challenge:last-child { margin-bottom: 0; }
+.ch-badge {
+  flex: none;
+  width: 20px; height: 20px;
+  border: 2px solid #8fa3b5;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 17px;
+  font-size: 12px;
+  color: #8fa3b5;
+}
+.challenge.done .ch-badge { border-color: #7ddc8a; color: #7ddc8a; background: rgba(125, 220, 138, 0.15); }
+.challenge strong { font-size: 13px; }
+.challenge p { font-size: 12px; color: #9fb2c2; line-height: 1.35; }
+.challenge.done strong { color: #7ddc8a; }
+
+#help {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: rgba(10, 16, 24, 0.86);
+  z-index: 10;
+  text-align: center;
+  padding: 20px;
+}
+#help.hidden { display: none; }
+#help h1 { font-size: 44px; letter-spacing: 4px; color: #ffb02e; }
+#help .tagline { font-size: 16px; color: #bcd0e0; }
+#help ul { list-style: none; font-size: 14px; line-height: 1.9; color: #d7e2ec; }
+#help b { color: #ffd98a; }
+#btn-start {
+  margin-top: 6px;
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: inherit;
+  background: #ffb02e;
+  color: #1a1206;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+#btn-start:hover { background: #ffbf55; }
+
+#toast {
+  position: absolute;
+  left: 50%;
+  top: 64px;
+  transform: translateX(-50%) translateY(-8px);
+  background: #2c4a3a;
+  color: #d8f2e2;
+  border: 1px solid #5da87a;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 8;
+}
+#toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }

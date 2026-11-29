@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tumbleworks — Physics Sandbox</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffb02e'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%231a1206'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">⚙️ TUMBLEWORKS <span class="brand-sub">physics sandbox</span></div>
+    <div id="score">Score 0</div>
+    <div id="stats">0 parts built · 0 joints snapped · 0 pieces in play</div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <div id="tool-hint">Drag to lay a wooden beam</div>
+  </div>
+  <!-- toolbar, controls, presets and challenges are built by src/ui.js -->
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
